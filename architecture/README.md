@@ -34,6 +34,8 @@
 
 ## 2.2. Архитектура C4
 
+Исходники для Mermaid 11.17.2 — [Context](diagrams/c4-context.mmd) и [Container](diagrams/c4-container.mmd). Чтобы сохранить расположение блоков, задайте ширину окна 2000 пикселей. Обе схемы есть в [PDF на страницах 2–3](ARD_notice.pdf#page=2).
+
 ### Context
 
 ![C4 Context — зритель взаимодействует со Stream Companion и проверяет источники на Twitch](images/c4-context.png)

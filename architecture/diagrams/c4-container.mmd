@@ -1,0 +1,64 @@
+---
+config:
+  fontFamily: Arial
+  themeCSS: |
+    [marker-end] { stroke-width: 2px; }
+    rect[stroke-dasharray] { stroke-width: 2px; stroke: #53657A; }
+    rect[stroke-dasharray] ~ text { transform: translate(-560px, 30px); }
+  c4:
+    nextLinePaddingX: 376
+    external_system_bg_color: "#53657A"
+    external_system_border_color: "#404F63"
+    person_bg_color: "#153457"
+    person_border_color: "#102C4A"
+    personFontSize: 21
+    external_systemFontSize: 21
+    messageFontSize: 19
+    width: 230
+    c4ShapePadding: 13
+    c4ShapeMargin: 73
+    containerFontSize: 21
+    container_dbFontSize: 21
+    boundaryFontSize: 19
+    container_bg_color: "#126963"
+    container_border_color: "#0D5753"
+    container_db_bg_color: "#27587F"
+    container_db_border_color: "#153B5E"
+---
+C4Container
+    System_Ext(answer, "Модель ответа", "Формирует ответ")
+    Person(viewer, "Зритель Twitch", "Смотрит эфир")
+    System_Ext(twitch, "Twitch", "Эфир, чат и записи")
+    System_Ext(analysis, "Модели речи и кадров", "Анализируют эфир")
+
+    System_Boundary(sc, "Stream Companion") {
+        ContainerDb(users, "Клиентская база", "PostgreSQL", "Участники и запросы")
+        Container(client, "Клиентский сервис", "Python", "Доступ и ответы")
+        Container(extension, "Расширение Chrome", "React, WXT", "Диалог и навигация")
+        Container(collector, "Сервис сбора", "Python", "Обработка эфира")
+        ContainerDb(history, "База истории эфиров", "PostgreSQL", "События и интервалы")
+        Container(storage, "Сервис-хранилище", "Python", "Запись и поиск")
+    }
+
+    Rel(viewer, extension, "Задаёт вопрос", "Панель")
+    Rel(extension, client, "Запрос к API", "HTTPS/JSON")
+    Rel(extension, twitch, "К записи", "URL / плеер")
+    Rel(collector, twitch, "Читает эфир и чат")
+    Rel(collector, analysis, "Аудио и кадры", "HTTPS")
+    Rel(collector, storage, "Свидетельства и покрытие", "HTTP/JSON")
+    Rel(client, storage, "Ищет контекст", "HTTP/JSON")
+    Rel(client, answer, "Запрашивает ответ", "HTTPS/JSON")
+    Rel(storage, history, "История", "SQL")
+    Rel(client, users, "Учёт запроса", "SQL")
+
+    UpdateElementStyle(extension, "#215DA1", "#ffffff", "#164982")
+    UpdateRelStyle(viewer, extension, "#17283D", "#334963", "-17", "-95")
+    UpdateRelStyle(extension, client, "#17283D", "#334963", "-61", "-47")
+    UpdateRelStyle(extension, twitch, "#17283D", "#334963", "18", "-80")
+    UpdateRelStyle(collector, twitch, "#17283D", "#334963", "-44", "-110")
+    UpdateRelStyle(collector, analysis, "#17283D", "#334963", "4", "-74")
+    UpdateRelStyle(collector, storage, "#17283D", "#334963", "0", "51")
+    UpdateRelStyle(client, storage, "#17283D", "#334963", "-195", "10")
+    UpdateRelStyle(client, answer, "#17283D", "#334963", "-193", "-18")
+    UpdateRelStyle(storage, history, "#17283D", "#334963", "-37", "-47")
+    UpdateRelStyle(client, users, "#17283D", "#334963", "-59", "-46")

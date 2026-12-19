@@ -1,0 +1,35 @@
+---
+config:
+  fontFamily: Arial
+  themeCSS: |
+    [marker-end] { stroke-width: 2px; }
+  c4:
+    nextLinePaddingX: 0
+    external_system_bg_color: "#53657A"
+    external_system_border_color: "#404F63"
+    person_bg_color: "#153457"
+    person_border_color: "#102C4A"
+    personFontSize: 21
+    external_systemFontSize: 21
+    messageFontSize: 19
+    width: 270
+    c4ShapeMargin: 90
+    systemFontSize: 21
+    system_bg_color: "#126963"
+    system_border_color: "#0D5753"
+---
+C4Context
+    UpdateLayoutConfig("2", "1")
+    Person(viewer, "Зритель Twitch", "Смотрит эфир канала")
+    System(companion, "Stream Companion", "Отвечает на вопросы и<br/>составляет рекапы")
+    System_Ext(twitch, "Twitch", "Трансляции, чат и записи")
+    System_Ext(models, "Сервисы моделей", "Анализ речи и кадров,<br/>подготовка ответа")
+
+    Rel(viewer, companion, "Задаёт вопрос")
+    Rel(viewer, twitch, "Открывает запись")
+    Rel(companion, twitch, "Получает эфир и чат")
+    Rel(companion, models, "Анализ и ответ")
+    UpdateRelStyle(viewer, companion, "#17283D", "#334963", "-34", "-28")
+    UpdateRelStyle(viewer, twitch, "#17283D", "#334963", "18", "-25")
+    UpdateRelStyle(companion, twitch, "#17283D", "#334963", "-1", "61")
+    UpdateRelStyle(companion, models, "#17283D", "#334963", "16", "0")
